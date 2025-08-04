@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>AutoPortfolio Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    /* ========= ORIGINAL CSS ========= */
+    :root {
+      --primary-color:#4a6fa5;--secondary-color:#6c757d;--success-color:#28a745;--danger-color:#dc3545;
+      --warning-color:#ffc107;--info-color:#17a2b8;--light-color:#f8f9fa;--dark-color:#343a40;
+      --white:#ffffff;--black:#000000;--gray-light:#e9ecef;--gray-medium:#ced4da;--gray-dark:#adb5bd;
+      --border-radius:0.25rem;--box-shadow:0 0.5rem 1rem rgba(0,0,0,.15);--transition:all 0.3s ease;
+    }
+    [data-theme="dark"]{
+      --primary-color:#5d8acd;--light-color:#343a40;--dark-color:#f8f9fa;--white:#212529;--black:#f8f9fa;
+      --gray-light:#495057;--gray-medium:#6c757d;--box-shadow:0 0.5rem 1rem rgba(0,0,0,.3);
+    }
+    [data-theme="custom"]{
+      --primary-color:#6a4c93;--secondary-color:#8a5a44;--success-color:#4c956a;--danger-color:#954c4c;
+      --warning-color:#95954c;--info-color:#4c8a95;--light-color:#f8f4e3;--dark-color:#2e2e2e;
+      --white:#f8f4e3;--black:#2e2e2e;--gray-light:#e3d8c6;--gray-medium:#c6b8a2;--gray-dark:#a8997f;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;line-height:1.6;color:var(--black);background:var(--white);transition:var(--transition)}
+    .app-container{display:flex;flex-direction:column;min-height:100vh}
+    .app-header{background:var(--primary-color);color:var(--white);padding:1rem;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--box-shadow)}
+    .app-header h1{font-size:1.5rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
+    .theme-switcher{display:flex;gap:.5rem}
+    .theme-btn{background:transparent;border:1px solid var(--white);color:var(--white);width:2.5rem;height:2.5rem;border-radius:50%;cursor:pointer;transition:var(--transition)}
+    .theme-btn:hover{background:rgba(255,255,255,.2)}
+    .app-main{display:flex;flex:1;padding:1rem;gap:1rem}
+    .form-section,.preview-section{flex:1;max-width:50%;overflow-y:auto;padding:1rem}
+    .preview-section{border-left:1px solid var(--gray-medium)}
+    .preview-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+    .preview-header h2{font-size:1.25rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
+    select{padding:.25rem .5rem;border-radius:var(--border-radius);border:1px solid var(--gray-medium);background:var(--white);color:var(--black)}
+    .portfolio-form{display:flex;flex-direction:column;gap:1.5rem}
+    .form-group{background:var(--light-color);padding:1rem;border-radius:var(--border-radius);box-shadow:var(--box-shadow)}
+    .form-group h2{margin-bottom:1rem;color:var(--primary-color);font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
+    .form-control{margin-bottom:1rem}
+    .form-control label{display:block;margin-bottom:.5rem;font-weight:500;color:var(--black)}
+    input,textarea,select{width:100%;padding:.5rem;border:1px solid var(--gray-medium);border-radius:var(--border-radius);background:var(--white);color:var(--black);transition:var(--transition)}
+    input:focus,textarea:focus,select:focus{outline:none;border-color:var(--primary-color);box-shadow:0 0 0 .2rem rgba(74,111,165,.25)}
+    textarea{min-height:100px;resize:vertical}
+    .form-row{display:flex;gap:1rem;margin-bottom:1rem}
+    .form-row .form-control{flex:1;margin-bottom:0}
+    .tags-input-container{display:flex;gap:.5rem;margin-bottom:.5rem}
+    .tags-input-container input{flex:1}
+    .tags-container{display:flex;flex-wrap:wrap;gap:.5rem}
+    .tag{background:var(--primary-color);color:var(--white);padding:.25rem .75rem;border-radius:1rem;font-size:.8rem;display:flex;align-items:center;gap:.25rem}
+    .tag-remove{background:none;border:none;color:var(--white);cursor:pointer;font-size:.8rem}
+    .image-preview{width:100px;height:100px;border-radius:50%;background:var(--gray-light);display:flex;align-items:center;justify-content:center;border:2px solid var(--primary-color)}
+    .image-preview img{width:100%;height:100%;object-fit:cover}
+    .image-preview.empty{color:var(--gray-dark)}
+    .education-item,.experience-item,.project-item{background:var(--white);padding:1rem;border-radius:var(--border-radius);margin-bottom:1rem;position:relative;box-shadow:0 .125rem .25rem rgba(0,0,0,.075)}
+    .remove-btn{position:absolute;top:.5rem;right:.5rem;background:var(--danger-color);color:var(--white);border:none;width:1.5rem;height:1.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition)}
+    .remove-btn:hover{background:#c82333}
+    .btn{padding:.5rem 1rem;border:none;border-radius:var(--border-radius);background:var(--secondary-color);color:var(--white);cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:.5rem;transition:var(--transition)}
+    .btn:hover{opacity:.9}
+    .btn.small{padding:.25rem .5rem;font-size:.8rem}
+    .btn.primary{background:var(--primary-color)}
+    .btn.secondary{background:var(--secondary-color)}
+    .btn.success{background:var(--success-color)}
+    .btn.danger{background:var(--danger-color)}
+    .btn.warning{background:var(--warning-color)}
+    .btn.info{background:var(--info-color)}
+    .form-actions{display:flex;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}
+    .hidden{display:none}
+    .portfolio-preview{background:var(--white);border-radius:var(--border-radius);box-shadow:var(--box-shadow);padding:2rem;min-height:100%}
+    .portfolio-header{text-align:center;margin-bottom:2rem}
+    .profile-image{width:150px;height:150px;border-radius:50%;margin:0 auto 1rem;border:3px solid var(--primary-color);overflow:hidden}
+    .profile-image img{width:100%;height:100%;object-fit:cover}
+    .section-title{font-size:1.5rem;color:var(--primary-color);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--primary-color)}
+    .skills-list{display:flex;flex-wrap:wrap;gap:.5rem}
+    .skill-tag{background:var(--primary-color);color:var(--white);padding:.25rem .75rem;border-radius:1rem;font-size:.9rem}
+    .timeline-item{margin-bottom:1.5rem;padding-left:1.5rem;border-left:2px solid var(--primary-color);position:relative}
+    .timeline-item::before{content:'';position:absolute;left:-.5rem;top:0;width:1rem;height:1rem;border-radius:50%;background:var(--primary-color)}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+    .contact-list{display:flex;flex-wrap:wrap;gap:1rem}
+    .contact-item{display:flex;align-items:center;gap:.5rem}
+    .contact-item a{color:var(--primary-color);text-decoration:none}
+    .contact-item a:hover{text-decoration:underline}
+    @media(max-width:992px){.app-main{flex-direction:column}.form-section,.preview-section{max-width:100%}.preview-section{border-left:none;border-top:1px solid var(--gray-medium)}}
+    @media(max-width:576px){.form-row{flex-direction:column;gap:0}.btn{width:100%;justify-content:center}}
+    @media print{body{background:#fff;color:#000}.app-header,.form-section,.preview-header,.form-actions,#custom-theme-panel{display:none}.preview-section{max-width:100%;border:none}}
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <header class="app-header">
+    <h1><i class="fas fa-portrait"></i> AutoPortfolio Pro</h1>
+    <div class="theme-switcher">
+      <button class="theme-btn light" data-theme="light" title="Light"><i class="fas fa-sun"></i></button>
+      <button class="theme-btn dark" data-theme="dark" title="Dark"><i class="fas fa-moon"></i></button>
+      <button class="theme-btn custom" data-theme="custom" title="Custom"><i class="fas fa-palette"></i></button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="form-section">
+      <form id="portfolio-form" class="portfolio-form">
+        <!-- Basic Info -->
+        <div class="form-group">
+          <h2><i class="fas fa-user"></i> Basic Information</h2>
+          <div class="form-row">
+            <div class="form-control"><label>Full Name*</label><input id="full-name" required></div>
+            <div class="form-control"><label>Professional Title*</label><input id="professional-title" required></div>
+          </div>
+          <div class="form-control"><label>Short Bio / About Me*</label><textarea id="bio" rows="3" required></textarea></div>
+          <div class="form-row">
+            <div class="form-control"><label>Profile Image URL</label><input id="profile-image-url" placeholder="https://example.com/photo.jpg"></div>
+            <div class="form-control"><label>Or Upload</label><input type="file" id="profile-image-upload" accept="image/*"></div>
+          </div>
+          <div class="form-control"><label>Preview</label><div class="image-preview empty" id="image-preview"><i class="fas fa-user"></i></div></div>
+        </div>
+
+        <!-- Skills -->
+        <div class="form-group">
+          <h2><i class="fas fa-code"></i> Skills</h2>
+          <div class="tags-input-container">
+            <input id="skills-input" placeholder="Type & press Enter" list="skills-datalist">
+            <button type="button" id="add-skill-btn" class="btn small"><i class="fas fa-plus"></i> Add</button>
+          </div>
+          <datalist id="skills-datalist"></datalist>
+          <div class="tags-container" id="skills-tags"></div>
+        </div>
+
+        <!-- Education -->
+        <div class="form-group">
+          <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+          <div id="education-container"></div>
+          <button type="button" id="add-education-btn" class="btn secondary"><i class="fas fa-plus"></i> Add Education</button>
+        </div>
+
+        <!-- Experience -->
+        <div class="form-group">
+          <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+          <div id="experience-container"></div>
+          <button type="button" id="add-experience-btn" class="btn secondary"><i class="fas fa-plus"></i> Add Experience</button>
+        </div>
+
+        <!-- Projects -->
+        <div class="form-group">
+          <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+          <div id="projects-container"></div>
+          <button type="button" id="add-project-btn" class="btn secondary"><i class="fas fa-plus"></i> Add Project</button>
+        </div>
+
+        <!-- Contact -->
+        <div class="form-group">
+          <h2><i class="fas fa-envelope"></i> Contact Information</h2>
+          <div class="form-row">
+            <div class="form-control"><label>GitHub</label><input id="github" placeholder="https://github.com/..."></div>
+            <div class="form-control"><label>LinkedIn</label><input id="linkedin" placeholder="https://linkedin.com/in/..."></div>
+          </div>
+          <div class="form-row">
+            <div class="form-control"><label>Email</label><input type="email" id="email" placeholder="you@example.com"></div>
+            <div class="form-control"><label>Website</label><input id="website" placeholder="https://yoursite.com"></div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="button" id="reset-btn" class="btn danger"><i class="fas fa-trash"></i> Reset</button>
+          <button type="button" id="save-btn" class="btn"><i class="fas fa-save"></i> Save</button>
+          <button type="button" id="export-json-btn" class="btn"><i class="fas fa-file-export"></i> Export JSON</button>
+          <button type="button" id="download-btn" class="btn primary"><i class="fas fa-download"></i> Download HTML</button>
+          <button type="button" id="print-btn" class="btn info"><i class="fas fa-print"></i> Print / PDF</button>
+        </div>
+
+        <!-- Custom Theme -->
+        <div id="custom-theme-panel" class="form-group hidden">
+          <h2><i class="fas fa-palette"></i> Custom Theme</h2>
+          <div class="form-row">
+            <div class="form-control"><label>Primary colour</label><input type="color" id="custom-primary" value="#6a4c93"></div>
+            <div class="form-control"><label>Background</label><input type="color" id="custom-bg" value="#f8f4e3"></div>
+          </div>
+          <button type="button" id="apply-custom" class="btn small">Apply</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="preview-section">
+      <div class="preview-header">
+        <h2><i class="fas fa-eye"></i> Live Preview</h2>
+        <select id="layout-style">
+          <option value="classic">Classic</option>
+          <option value="modern">Modern</option>
+          <option value="minimal">Minimal</option>
+        </select>
+      </div>
+      <div class="portfolio-preview" id="portfolio-preview"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer"><p>AutoPortfolio Pro — create in minutes.</p></footer>
+</div>
+
+<input type="file" id="json-import" accept=".json" style="display:none">
+
+<script>
+/* ==== AutoPortfolio Pro – single-file vanilla JS ==== */
+(() => {
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+  const debounce = (fn, wait) => {
+    let t;
+    return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
+  };
+
+  let state = JSON.parse(localStorage.getItem('portfolio')) || {
+    fullName: '', professionalTitle: '', bio: '', profileImage: '',
+    skills: [], education: [], experience: [], projects: [],
+    contact: { github: '', linkedin: '', email: '', website: '' },
+    settings: { theme: 'light', template: 'classic' }
+  };
+
+  const preview = $('#portfolio-preview');
+  const templateSelect = $('#layout-style');
+
+  init();
+
+  function init() {
+    populateForm();
+    attachEvents();
+    updatePreview();
+    loadSuggestedSkills();
+    applyTheme(state.settings.theme);
+    ensureDefaults();
+  }
+
+  /* ==== THEME ==== */
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    state.settings.theme = theme;
+    save();
+  }
+  function applyCustomTheme() {
+    const primary = $('#custom-primary').value;
+    const bg = $('#custom-bg').value;
+    document.documentElement.style.setProperty('--primary-color', primary);
+    document.documentElement.style.setProperty('--white', bg);
+    state.settings.theme = 'custom';
+    save();
+  }
+
+  /* ==== EVENTS ==== */
+  function attachEvents() {
+    $('#portfolio-form').addEventListener('input', debounce(updatePreview, 200));
+    templateSelect.addEventListener('change', updatePreview);
+
+    $$('.theme-btn').forEach(btn => btn.onclick = e => {
+      const theme = e.currentTarget.dataset.theme;
+      if (theme === 'custom') $('#custom-theme-panel').classList.toggle('hidden');
+      else { $('#custom-theme-panel').classList.add('hidden'); applyTheme(theme); }
+    });
+    $('#apply-custom').onclick = applyCustomTheme;
+
+    $('#add-skill-btn').onclick = addSkill;
+    $('#skills-input').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addSkill(); } });
+    $('#skills-tags').addEventListener('click', e => {
+      if (e.target.classList.contains('tag-remove')) {
+        state.skills.splice(+e.target.dataset.idx, 1);
+        renderSkills();
+        updatePreview();
+        save();
+      }
+    });
+
+    $('#add-education-btn').onclick = () => addSection('education');
+    $('#add-experience-btn').onclick = () => addSection('experience');
+    $('#add-project-btn').onclick = () => addSection('project');
+
+    $$('#education-container, #experience-container, #projects-container').forEach(c => {
+      c.addEventListener('click', e => {
+        const btn = e.target.closest('.remove-btn');
+        if (!btn) return;
+        const type = btn.classList.contains('remove-education') ? 'education' :
+                     btn.classList.contains('remove-experience') ? 'experience' : 'project';
+        const idx = +btn.dataset.idx;
+        state[type + 's'].splice(idx, 1);
+        renderSection(type);
+        updatePreview();
+        save();
+      });
+    });
+
+    $('#profile-image-upload').addEventListener('change', handleUpload);
+    $('#profile-image-url').addEventListener('input', handleImageUrl);
+
+    $('#reset-btn').onclick = reset;
+    $('#save-btn').onclick = save;
+    $('#export-json-btn').onclick = exportJSON;
+    $('#download-btn').onclick = downloadHTML;
+    $('#print-btn').onclick = () => window.print();
+    $('#json-import').addEventListener('change', importJSON);
+  }
+
+  /* ==== SKILLS ==== */
+  function addSkill() {
+    const val = $('#skills-input').value.trim();
+    if (val && !state.skills.includes(val)) {
+      state.skills.push(val);
+      $('#skills-input').value = '';
+      rememberSkill(val);
+      renderSkills();
+      updatePreview();
+      save();
+    }
+  }
+  function renderSkills() {
+    $('#skills-tags').innerHTML = state.skills.map((sk, i) =>
+      `<span class="tag">${sk}<button class="tag-remove" data-idx="${i}"><i class="fas fa-times"></i></button></span>`
+    ).join('');
+  }
+  function rememberSkill(skill) {
+    const list = JSON.parse(localStorage.getItem('suggested-skills') || '[]');
+    if (!list.includes(skill)) { list.push(skill); localStorage.setItem('suggested-skills', JSON.stringify(list)); loadSuggestedSkills(); }
+  }
+  function loadSuggestedSkills() {
+    $('#skills-datalist').innerHTML = JSON.parse(localStorage.getItem('suggested-skills') || '[]').map(s => `<option value="${s}">`).join('');
+  }
+
+  /* ==== SECTIONS ==== */
+  function addSection(type) {
+    const obj = type === 'education' ? { school: '', degree: '', year: '' } :
+                type === 'experience' ? { company: '', role: '', year: '', description: '' } :
+                { title: '', description: '', link: '' };
+    state[type + 's'].push(obj);
+    renderSection(type);
+    updatePreview();
+    save();
+  }
+  function renderSection(type) {
+    const container = $(`#${type}s-container`);
+    container.innerHTML = state[type + 's'].map((item, i) => `
+      <div class="${type}-item">
+        ${type === 'education' ? `
+          <div class="form-row">
+            <input class="education-school" placeholder="School" value="${item.school}">
+            <input class="education-degree" placeholder="Degree" value="${item.degree}">
+            <input class="education-year" placeholder="Year" value="${item.year}">
+          </div>
+        ` : ''}
+        ${type === 'experience' ? `
+          <div class="form-row">
+            <input class="experience-company" placeholder="Company" value="${item.company}">
+            <input class="experience-role" placeholder="Role" value="${item.role}">
+            <input class="experience-year" placeholder="Year" value="${item.year}">
+          </div>
+          <textarea class="experience-description" placeholder="Description">${item.description}</textarea>
+        ` : ''}
+        ${type === 'project' ? `
+          <div class="form-row">
+            <input class="project-title" placeholder="Title" value="${item.title}">
+            <input class="project-link" placeholder="https://..." value="${item.link}">
+          </div>
+          <textarea class="project-description" placeholder="Description">${item.description}</textarea>
+        ` : ''}
+        <button type="button" class="btn remove-btn remove-${type}" data-idx="${i}"><i class="fas fa-trash"></i></button>
+      </div>
+    `).join('');
+  }
+  function ensureDefaults() {
+    if (state.education.length === 0) addSection('education');
+    if (state.experience.length === 0) addSection('experience');
+    if (state.projects.length === 0) addSection('project');
+  }
+
+  /* ==== PREVIEW ==== */
+  function updatePreview() {
+    readFormToState();
+    const tpl = templateSelect.value;
+    preview.innerHTML = templates[tpl](state);
+  }
+  const templates = {
+    classic: s => `
+      <div class="portfolio-header">
+        ${s.profileImage ? `<img src="${s.profileImage}" class="profile-image">` : '<div class="profile-image empty"><i class="fas fa-user"></i></div>'}
+        <h1>${s.fullName || 'Your Name'}</h1>
+        <h2>${s.professionalTitle || 'Professional Title'}</h2>
+      </div>
+      ${s.bio ? `<div class="section-title">About Me</div><p>${s.bio}</p>` : ''}
+      ${s.skills.length ? `<div class="section-title">Skills</div><div class="skills-list">${s.skills.map(sk => `<span class="skill-tag">${sk}</span>`).join('')}</div>` : ''}
+      ${s.education.length ? `<div class="section-title">Education</div>${s.education.map(e => `<div class="timeline-item"><h3>${e.school}</h3><div class="date">${e.degree} | ${e.year}</div></div>`).join('')}` : ''}
+      ${s.experience.length ? `<div class="section-title">Work Experience</div>${s.experience.map(e => `<div class="timeline-item"><h3>${e.role} at ${e.company}</h3><div class="date">${e.year}</div><p>${e.description}</p></div>`).join('')}` : ''}
+      ${s.projects.length ? `<div class="section-title">Projects</div><div class="projects-grid">${s.projects.map(p => `<div class="project-card"><h3>${p.title}</h3><p>${p.description}</p>${p.link ? `<a href="${p.link}" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> View Project</a>` : ''}</div>`).join('')}</div>` : ''}
+      ${(s.contact.github || s.contact.linkedin || s.contact.email || s.contact.website) ? `<div class="section-title">Contact</div><div class="contact-list">${Object.entries(s.contact).filter(([,v])=>v).map(([k,v])=>`<div class="contact-item"><i class="fab fa-${k==='email'?'envelope':k}"></i><a href="${k==='email'?'mailto':''}${v}" target="_blank">${k.charAt(0).toUpperCase() + k.slice(1)}</a></div>`).join('')}</div>` : ''}
+    `,
+    modern: s => `
+      <div style="display:flex;gap:1rem;align-items:center;border-bottom:1px solid var(--gray-medium);padding-bottom:1rem">
+        ${s.profileImage ? `<img src="${s.profileImage}" class="profile-image" style="width:80px;height:80px">` : ''}
+        <div>
+          <h1 style="margin:0">${s.fullName || 'Name'}</h1>
+          <p style="margin:0;color:var(--secondary-color)">${s.professionalTitle || 'Title'}</p>
+          <p style="margin:.5rem 0 0;font-size:.9rem">${s.bio}</p>
+        </div>
+      </div>
+      ${s.skills.length ? `<p style="margin-top:1rem"><strong>Skills:</strong> ${s.skills.join(', ')}</p>` : ''}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem">
+        <div>
+          <h3>Experience</h3>${s.experience.map(e=>`<div><strong>${e.role}</strong> @ ${e.company}<br><small>${e.year}</small><br>${e.description}</div>`).join('<hr>')}
+        </div>
+        <div>
+          <h3>Education</h3>${s.education.map(e=>`<div><strong>${e.degree}</strong> — ${e.school}<br><small>${e.year}</small></div>`).join('<hr>')}
+          <h3 style="margin-top:1rem">Projects</h3>${s.projects.map(p=>`<div><strong>${p.title}</strong><br><small>${p.description}</small>${p.link ? `<br><a href="${p.link}" target="_blank">Link</a>` : ''}</div>`).join('<hr>')}
+        </div>
+      </div>
+    `,
+    minimal: s => `
+      <h1 style="border-bottom:1px solid var(--gray-medium);padding-bottom:.5rem">${s.fullName}</h1>
+      <p style="margin:.5rem 0">${s.professionalTitle} — ${s.bio}</p>
+      ${s.skills.length ? `<p><strong>Skills:</strong> ${s.skills.join(', ')}</p>` : ''}
+      <h3>Experience</h3><ul>${s.experience.map(e=>`<li><strong>${e.role}</strong> @ ${e.company} (${e.year})<br>${e.description}</li>`).join('')}</ul>
+      <h3>Education</h3><ul>${s.education.map(e=>`<li>${e.degree} — ${e.school} (${e.year})</li>`).join('')}</ul>
+      <h3>Projects</h3><ul>${s.projects.map(p=>`<li><strong>${p.title}</strong> — ${p.description}${p.link ? ` <a href="${p.link}">Link</a>` : ''}</li>`).join('')}</ul>
+    `
+  };
+
+  /* ==== FORM ↔ STATE ==== */
+  function readFormToState() {
+    state.fullName = $('#full-name').value;
+    state.professionalTitle = $('#professional-title').value;
+    state.bio = $('#bio').value;
+    state.contact = { github: $('#github').value, linkedin: $('#linkedin').value, email: $('#email').value, website: $('#website').value };
+    state.education = $$('.education-item').map(el => ({
+      school: $('.education-school', el).value,
+      degree: $('.education-degree', el).value,
+      year: $('.education-year', el).value
+    }));
+    state.experience = $$('.experience-item').map(el => ({
+      company: $('.experience-company', el).value,
+      role: $('.experience-role', el).value,
+      year: $('.experience-year', el).value,
+      description: $('.experience-description', el).value
+    }));
+    state.projects = $$('.project-item').map(el => ({
+      title: $('.project-title', el).value,
+      description: $('.project-description', el).value,
+      link: $('.project-link', el).value
+    }));
+  }
+  function populateForm() {
+    $('#full-name').value = state.fullName;
+    $('#professional-title').value = state.professionalTitle;
+    $('#bio').value = state.bio;
+    $('#github').value = state.contact.github;
+    $('#linkedin').value = state.contact.linkedin;
+    $('#email').value = state.contact.email;
+    $('#website').value = state.contact.website;
+    renderSkills();
+    renderSection('education');
+    renderSection('experience');
+    renderSection('project');
+    if (state.profileImage) updateImagePreview(state.profileImage);
+  }
+
+  /* ==== IMAGE & STORAGE ==== */
+  function handleImageUrl() {
+    state.profileImage = $('#profile-image-url').value;
+    updateImagePreview(state.profileImage);
+    save();
+  }
+  function handleUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => { state.profileImage = ev.target.result; updateImagePreview(state.profileImage); save(); };
+    reader.readAsDataURL(file);
+  }
+  function updateImagePreview(src) {
+    const box = $('#image-preview');
+    box.classList.toggle('empty', !src);
+    box.innerHTML = src ? `<img src="${src}">` : '<i class="fas fa-user"></i>';
+  }
+
+  function save() { localStorage.setItem('portfolio', JSON.stringify(state)); }
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'portfolio.json'; a.click();
+  }
+  function importJSON(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => { state = JSON.parse(ev.target.result); populateForm(); updatePreview(); save(); };
+    reader.readAsText(file);
+  }
+  function downloadHTML() {
+    const tpl = templateSelect.value;
+    const html = `<!doctype html><title>${state.fullName || 'Portfolio'}</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>${document.querySelector('style').innerText}</style>
+<body data-theme="${state.settings.theme}">${templates[tpl](state)}</body>`;
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${state.fullName || 'portfolio'}.html`; a.click();
+  }
+  function reset() {
+    if (!confirm('Reset everything?')) return;
+    localStorage.removeItem('portfolio');
+    location.reload();
+  }
+})();
+</script>
+</body>
+</html>
